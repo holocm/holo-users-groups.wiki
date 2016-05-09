@@ -12,11 +12,13 @@ ProvisionedUsers = ["myuser", "myotheruser"]
 
 ## The new format
 
-Version 2.0 abandons this format and uses **base images** and **provisioned images** instead. Provisioned images are created automatically and The main difference is the base image, which records the state of the user or group just before the first provisioning. This change allows holo-users-groups to make more competent decisions when cleaning up an entity that is not needed anymore.
+Version 2.0 abandons this format and uses **base images** and **provisioned images** instead. Provisioned images are created automatically after every successful `holo apply` and don't require manual intervention during the upgrade. The bigger change is the base image, which records the state of the user or group just before the first provisioning. This change allows holo-users-groups to make more competent decisions when cleaning up an entity that is not needed anymore.
 
 After migrating to version 2.0, the first invocation of holo-users-groups will remove the state.toml and create empty base images for all the mentioned entities:
 
 ```
+$ sudo holo apply
+...
 $ cat /var/lib/holo/users-groups/base/group:mygroup.toml
 [[group]]
 name = "mygroup"
@@ -28,11 +30,9 @@ $ cat /var/lib/holo/users-groups/base/user:myotheruser.toml
 name = "myotheruser"
 ```
 
-These base images are *empty* because they only contain the `name` attribute.
-
 ## What you need to do
 
-The empty base image is appropriate when the entity (the user or group) was **created** by holo-users-groups. If the entity did exist, and holo-users-groups just modified some of its attributes, you need to amend the base image to describe the state of the entity before the first provisioning.
+These base images are *empty* because they only contain the `name` attribute. Empty base images are appropriate when the entity (the user or group) was **created** by holo-users-groups. If the entity did exist already, and holo-users-groups just modified some of its attributes, you need to amend the base image to describe the state of the entity before the first provisioning.
 
 As an example, Arch Linux's default `/etc/passwd` contains the following `http` user:
 
