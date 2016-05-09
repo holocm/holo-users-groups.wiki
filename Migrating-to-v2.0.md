@@ -69,3 +69,5 @@ group = "http"
 home = "/srv/http"
 shell = "/bin/false"
 ```
+
+**Tip:** You can already create the non-empty base images *before* migrating to version 2.0. The upgrade process will recognize and use these.
